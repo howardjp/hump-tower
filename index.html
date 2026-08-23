@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111713">
+    <title>Yardmaster</title>
+    <link rel="stylesheet" href="src/styles.css">
+  </head>
+  <body>
+    <div class="room-shell">
+      <header class="tower-header">
+        <div class="identity-plate" aria-label="Yardmaster at Queen City Classification Yard, Hump Tower 3">
+          <svg class="crown-mark" viewBox="0 0 64 42" aria-hidden="true">
+            <path d="M5 32 9 12l13 11L32 5l10 18 13-11 4 20Z"/>
+            <path d="M7 36h50"/>
+          </svg>
+          <div>
+            <p>QUEEN CITY CLASSIFICATION YARD</p>
+            <h1>HUMP TOWER <span>NO. 3</span></h1>
+          </div>
+        </div>
+
+        <div id="annunciator" class="annunciator ready" role="status" aria-live="polite">
+          <i aria-hidden="true"></i>
+          <span>TOWER READY — REVIEW BLOCK PLAN</span>
+          <i aria-hidden="true"></i>
+        </div>
+
+        <div class="header-meters" aria-label="Shift status">
+          <div><span>SCORE</span><strong id="score">000000</strong></div>
+          <div><span>STRING</span><strong id="streak">00</strong></div>
+          <div><span>LEVEL</span><strong id="level">01</strong></div>
+          <div><span>TIME</span><strong id="clock">00:00</strong></div>
+        </div>
+      </header>
+
+      <main class="console-grid">
+        <section class="panel manifest-panel" aria-labelledby="manifest-heading">
+          <div class="panel-label"><span id="manifest-heading">INBOUND CONSIST</span><small>CREST ORDER</small></div>
+          <article id="next-car" class="cut-card" aria-live="polite"></article>
+          <div class="queue-label">FOLLOWING CUTS</div>
+          <ol id="queue-list" class="queue-list"></ol>
+          <div class="paper-slot" aria-hidden="true"></div>
+        </section>
+
+        <section class="panel diagram-panel" aria-labelledby="diagram-heading">
+          <div class="panel-label">
+            <span id="diagram-heading">POWER SWITCH &amp; TRACK OCCUPANCY</span>
+            <small>ROUTE LAMPS SHOW LINED PATH</small>
+          </div>
+          <div class="svg-bezel">
+            <svg id="yard-diagram" viewBox="0 0 920 440" role="img" aria-label="Illuminated hump yard track diagram">
+              <defs>
+                <pattern id="panelGrid" width="16" height="16" patternUnits="userSpaceOnUse">
+                  <path d="M16 0H0V16" fill="none" stroke="#33443d" stroke-width=".45" opacity=".55"/>
+                </pattern>
+                <filter id="lampGlow" x="-100%" y="-100%" width="300%" height="300%">
+                  <feGaussianBlur stdDeviation="3" result="blur"/>
+                  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+                <linearGradient id="carShine" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#fff" stop-opacity=".22"/>
+                  <stop offset=".35" stop-color="#fff" stop-opacity="0"/>
+                  <stop offset="1" stop-color="#000" stop-opacity=".35"/>
+                </linearGradient>
+              </defs>
+              <rect width="920" height="440" rx="7" fill="#17231f"/>
+              <rect width="920" height="440" rx="7" fill="url(#panelGrid)"/>
+              <g class="diagram-notes" aria-hidden="true">
+                <text x="38" y="28">EAST RECEIVING LEAD</text>
+                <text x="145" y="137">CREST</text>
+                <text x="234" y="137">MASTER RETARDER</text>
+                <text x="403" y="28">CLASSIFICATION BOWL</text>
+                <text x="802" y="28">OUTBOUND</text>
+              </g>
+              <path class="rail common-rail" d="M35 217 L75 217 Q115 217 137 181 Q155 155 178 181 L224 217 L390 217"/>
+              <path class="tie-line" d="M215 207V228M229 207V228M243 207V228M257 207V228M271 207V228M285 207V228M299 207V228M313 207V228"/>
+              <g id="track-paths"></g>
+              <g id="switch-lamps"></g>
+              <g id="track-labels"></g>
+              <g id="parked-cars"></g>
+              <g id="moving-cars"></g>
+              <g class="track-circuits" aria-label="Common lead track-circuit occupancy">
+                <circle class="track-circuit-lamp" cx="64" cy="217" r="4" data-min="0" data-max="55" data-section="Receiving lead"/>
+                <circle class="track-circuit-lamp" cx="177" cy="181" r="4" data-min="55" data-max="140" data-section="Crest"/>
+                <circle class="track-circuit-lamp" cx="224" cy="217" r="4" data-min="140" data-max="280" data-section="Retarder entrance"/>
+                <circle class="track-circuit-lamp" cx="313" cy="217" r="4" data-min="280" data-max="510" data-section="Retarder exit"/>
+              </g>
+              <g id="weather-overlay" aria-hidden="true"></g>
+            </svg>
+          </div>
+          <div class="diagram-footer">
+            <span><i class="legend-lamp lined"></i> LINED</span>
+            <span><i class="legend-lamp occupied"></i> OCCUPIED</span>
+            <span><i class="legend-lamp dispatch"></i> OUTBOUND CALLED</span>
+            <strong id="cars-on-slope">0 CARS ROLLING</strong>
+          </div>
+        </section>
+
+        <section class="panel controls-panel" aria-labelledby="controls-heading">
+          <div class="panel-label"><span id="controls-heading">MASTER CONTROLS</span><small>TOWER 3</small></div>
+
+          <div class="gauge-cluster">
+            <div class="analog-gauge" aria-label="Predicted coupling speed">
+              <div class="gauge-face">
+                <span class="tick t0">0</span><span class="tick t2">2</span><span class="tick t4">4</span><span class="tick t6">6</span>
+                <div class="safe-arc"></div>
+                <div id="gauge-needle" class="gauge-needle"></div>
+                <div class="gauge-hub"></div>
+                <strong id="predicted-speed">—</strong>
+                <small>PREDICTED MPH</small>
+              </div>
+            </div>
+            <div class="condition-stack">
+              <span>RAIL CONDITION</span>
+              <strong id="weather">DRY RAIL</strong>
+              <small id="weather-note">NORMAL ADHESION</small>
+            </div>
+          </div>
+
+          <fieldset class="control-bank retarder-bank">
+            <legend>RETARDER PRESSURE <kbd>A</kbd> <kbd>D</kbd></legend>
+            <div id="retarder-controls" class="notch-row" role="group" aria-label="Retarder pressure">
+              <button data-retarder="0"><b>0</b><span>OFF</span></button>
+              <button data-retarder="1"><b>1</b><span>LIGHT</span></button>
+              <button data-retarder="2"><b>2</b><span>MED</span></button>
+              <button data-retarder="3"><b>3</b><span>HEAVY</span></button>
+              <button data-retarder="4"><b>4</b><span>FULL</span></button>
+            </div>
+          </fieldset>
+
+          <fieldset class="control-bank throttle-bank">
+            <legend>HUMP RATE <kbd>W</kbd> <kbd>S</kbd></legend>
+            <div id="throttle-controls" class="throttle-row" role="group" aria-label="Hump rate">
+              <button data-throttle="0" class="stop"><i></i><span>STOP</span></button>
+              <button data-throttle="1"><i></i><span>STEADY</span></button>
+              <button data-throttle="2"><i></i><span>FAST</span></button>
+              <button data-throttle="3"><i></i><span>RUSH</span></button>
+            </div>
+          </fieldset>
+
+          <div class="active-cuts">
+            <div><span>ACTIVE CUTS</span><small>ROUTE · STAGE · SPEED</small></div>
+            <ol id="active-cuts-list"></ol>
+          </div>
+
+          <div class="reputation-meter">
+            <div><span>YARDMASTER CONFIDENCE</span><strong id="reputation-number">100</strong></div>
+            <div class="meter-trough"><i id="reputation-fill"></i></div>
+          </div>
+
+          <div class="utility-row">
+            <button id="pause-button" class="utility-button"><kbd>P</kbd> PAUSE</button>
+            <button id="sound-button" class="utility-button" aria-pressed="true"><kbd>M</kbd> SOUND</button>
+            <button id="fullscreen-button" class="utility-button"><kbd>F11</kbd> FULL</button>
+          </div>
+        </section>
+
+        <section class="panel block-panel" aria-labelledby="block-heading">
+          <div class="panel-label"><span id="block-heading">BLOCK PLAN / ROUTES</span><small>KEYS 1–8</small></div>
+          <div id="block-plan" class="block-plan" role="radiogroup" aria-label="Classification track route"></div>
+        </section>
+
+        <section class="panel event-panel" aria-labelledby="event-heading">
+          <div class="panel-label"><span id="event-heading">TOWER REGISTER</span><small>LAST SEVEN MOVEMENTS</small></div>
+          <ol id="event-log" class="event-log"></ol>
+        </section>
+
+        <section class="panel help-panel" aria-labelledby="help-heading">
+          <div class="panel-label"><span id="help-heading">QUICK ORDERS</span><small>KEEP THEM MOVING</small></div>
+          <p><kbd>1–8</kbd> Line the next cut to its block track.</p>
+          <p><kbd>A / D</kbd> Work retarder pressure while cars cross the jaws.</p>
+          <p><kbd>W / S</kbd> Increase or stop the hump rate. More cars earn more points.</p>
+          <p class="warning-copy">Ideal coupling speed: <strong>1.25–2.35 MPH</strong>. Watch load, rolling condition, weather, and available track.</p>
+        </section>
+      </main>
+
+      <footer class="console-footer">
+        <span>QUEEN CITY CLASSIFICATION YARD · CINCINNATI, OHIO</span>
+        <span id="shift-seed">SHIFT 00000000</span>
+        <span>SWITCHED AT THE RIAVE SYSTEMS ATELIER</span>
+      </footer>
+    </div>
+
+    <div id="intro-overlay" class="overlay active">
+      <div class="intro-card">
+        <svg class="intro-art" viewBox="0 0 720 220" aria-hidden="true">
+          <defs>
+            <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#14231f"/><stop offset="1" stop-color="#080e0c"/></linearGradient>
+          </defs>
+          <rect width="720" height="220" fill="url(#nightSky)"/>
+          <path class="city-line" d="M0 188h50v-42h28v42h26v-61h33v61h40v-32h25v32h31v-85h52v85h36v-45h29v45h41v-68h31v68h37v-37h25v37h44v-81h43v81h28v-49h37v49h75"/>
+          <g class="tower-art">
+            <path d="M104 181 151 65h158l45 116M132 114h195M119 148h222"/>
+            <rect x="145" y="73" width="170" height="39"/>
+            <path class="tower-windows" d="M157 84h30v18h-30zM196 84h30v18h-30zM235 84h30v18h-30zM274 84h30v18h-30z"/>
+          </g>
+          <g class="rail-lines">
+            <path d="M0 202 720 145M0 211l720-27M0 218h720"/>
+          </g>
+          <g class="signal-lights"><circle cx="469" cy="113" r="4"/><circle cx="541" cy="139" r="4"/><circle cx="620" cy="166" r="4"/></g>
+        </svg>
+        <div class="intro-copy">
+          <p class="overline">RIAVE SYSTEMS PRESENTS</p>
+          <h2>YARD<br><span>MASTER</span></h2>
+          <p class="subtitle">A HUMP TOWER ARCADE GAME</p>
+          <div class="brass-rule"></div>
+          <p class="dedication">Dedicated to James Howard’s grandmother,<br>who worked at Queensgate Yard in Cincinnati.</p>
+          <button id="start-button" class="start-button"><span>TAKE THE TOWER</span><small>BEGIN ENDLESS SHIFT</small></button>
+          <p class="intro-hint">Headphones recommended · Mouse or keyboard · <kbd>F11</kbd> fullscreen</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="pause-overlay" class="overlay pause-overlay" aria-hidden="true">
+      <div><p>TOWER HOLD</p><h2>SHIFT PAUSED</h2><span>Press P to resume</span></div>
+    </div>
+
+    <div id="gameover-overlay" class="overlay gameover-overlay" aria-hidden="true">
+      <div class="gameover-card">
+        <p class="overline">END OF SHIFT</p>
+        <h2 id="gameover-reason">YARDMASTER RELIEVED THE TOWER</h2>
+        <div class="shift-totals">
+          <div><span>SCORE</span><strong id="final-score">0</strong></div>
+          <div><span>CARS</span><strong id="final-cars">0</strong></div>
+          <div><span>BEST STRING</span><strong id="final-streak">0</strong></div>
+          <div><span>PERFECT</span><strong id="final-perfect">0</strong></div>
+        </div>
+        <p id="high-score-note">Tower register closed.</p>
+        <button id="restart-button" class="start-button"><span>NEW SHIFT</span><small>NEW BLOCK PLAN &amp; CONDITIONS</small></button>
+      </div>
+    </div>
+
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>

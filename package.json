@@ -1,5 +1,5 @@
 {
-  "name": "queen-city-yard",
+  "name": "yardmaster",
   "version": "0.1.0",
   "description": "A vector-native hump tower arcade game for NW.js.",
   "main": "index.html",
@@ -21,7 +21,7 @@
   "author": "Riave Systems",
   "license": "UNLICENSED",
   "window": {
-    "title": "Queen City Yard",
+    "title": "Yardmaster",
     "width": 1440,
     "height": 900,
     "min_width": 1100,

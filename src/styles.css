@@ -388,7 +388,18 @@ button:focus-visible {
 .tie-line { stroke: #839288; stroke-width: 2; opacity: 0.6; }
 .switch-lamp { fill: var(--lamp-off); stroke: #7d8c83; stroke-width: 1.5; }
 .switch-lamp.selected { fill: var(--amber-hot); stroke: var(--amber-hot); filter: url(#lampGlow); }
-.fixed-lamps circle { fill: var(--green); filter: url(#lampGlow); }
+.track-circuit-lamp {
+  fill: var(--lamp-off);
+  stroke: #64766c;
+  stroke-width: 1.4;
+  transition: fill 80ms ease, stroke 80ms ease;
+}
+
+.track-circuit-lamp.occupied {
+  fill: var(--green);
+  stroke: var(--green);
+  filter: url(#lampGlow);
+}
 .track-label .track-number { fill: #d8ded6; font-size: 12px; }
 .track-label .block-code { font-size: 11px; }
 .track-label.selected text { fill: var(--amber-hot); }
@@ -757,7 +768,7 @@ kbd {
 
 .overline { margin: 0; color: var(--amber); font-size: 9px; font-weight: 800; letter-spacing: 0.3em; }
 .intro-copy h2 { margin: 17px 0 5px; color: #edf0e4; font-size: 58px; line-height: 0.79; letter-spacing: 0.03em; text-shadow: 0 4px #0a0e0c; }
-.intro-copy h2 span { color: var(--amber); font-size: 1.36em; letter-spacing: 0.12em; }
+.intro-copy h2 span { color: var(--amber); font-size: 1.03em; letter-spacing: 0.12em; }
 .subtitle { margin: 9px 0 0; color: #97a69d; font-size: 10px; font-weight: 800; letter-spacing: 0.24em; }
 .brass-rule { width: 92px; height: 1px; margin: 26px 0 20px; background: var(--amber); box-shadow: 0 0 6px rgba(242, 196, 93, 0.45); }
 .dedication { color: #bfc7c1; font: italic 13px/1.65 Georgia, serif; letter-spacing: 0.02em; }

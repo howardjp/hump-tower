@@ -1,6 +1,6 @@
-# Queen City Yard
+# Yardmaster
 
-**Queen City Yard** is a vector-native hump-tower arcade game for NW.js. Read the inbound consist, line each gravity cut into the right classification track, and work the master retarder closely enough to make clean couplings without stopping a car short.
+**Yardmaster** is a vector-native hump-tower arcade game for NW.js, set at the fictional Queen City Classification Yard in Cincinnati. Read the inbound consist, line each gravity cut into the right classification track, and work the master retarder closely enough to make clean couplings without stopping a car short.
 
 The game takes place at the control console. The rolling stock is not scenery: every car has weight, length, equipment type, rolling resistance, block destination, and sometimes a condition that changes how it behaves. Weather changes the yard underneath you. The cars do not wait while you read the next card.
 
@@ -8,7 +8,7 @@ The game takes place at the control console. The rolling stock is not scenery: e
 
 ## Play
 
-Queen City Yard includes its pinned NW.js runtime as a development dependency.
+Yardmaster includes its pinned NW.js runtime as a development dependency.
 
 ```sh
 npm install
@@ -64,7 +64,7 @@ No raster artwork, downloaded fonts, sound files, framework, bundler, or game en
 
 ## Authenticity and abstraction
 
-Railroad sources define a hump yard as a switching yard where cars are pushed over an elevated track and roll by gravity into classification tracks, and a retarder as the device used to reduce their speed for safe coupling. Queen City Yard uses that real operating chain as its foundation, then compresses distance, time, staffing, automation, and operating rules into an arcade-scale tower job.
+Railroad sources define a hump yard as a switching yard where cars are pushed over an elevated track and roll by gravity into classification tracks, and a retarder as the device used to reduce their speed for safe coupling. Yardmaster uses that real operating chain as its foundation, then compresses distance, time, staffing, automation, and operating rules into an arcade-scale tower job.
 
 - [CSX Railroad Dictionary: Hump Yard](https://www.csx.com/index.cfm/about-us/company-overview/railroad-dictionary/?i=)
 - [CSX Railroad Dictionary: Retarder](https://www.csx.com/index.cfm/about-us/company-overview/railroad-dictionary/?i=R)

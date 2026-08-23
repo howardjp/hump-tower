@@ -4,13 +4,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#111713">
-    <title>Queen City Yard</title>
+    <title>Yardmaster</title>
     <link rel="stylesheet" href="src/styles.css">
   </head>
   <body>
     <div class="room-shell">
       <header class="tower-header">
-        <div class="identity-plate" aria-label="Queen City Yard, Hump Tower 3">
+        <div class="identity-plate" aria-label="Yardmaster at Queen City Classification Yard, Hump Tower 3">
           <svg class="crown-mark" viewBox="0 0 64 42" aria-hidden="true">
             <path d="M5 32 9 12l13 11L32 5l10 18 13-11 4 20Z"/>
             <path d="M7 36h50"/>
@@ -81,11 +81,11 @@
               <g id="track-labels"></g>
               <g id="parked-cars"></g>
               <g id="moving-cars"></g>
-              <g class="fixed-lamps" aria-hidden="true">
-                <circle cx="64" cy="217" r="4"/>
-                <circle cx="177" cy="181" r="4"/>
-                <circle cx="224" cy="217" r="4"/>
-                <circle cx="313" cy="217" r="4"/>
+              <g class="track-circuits" aria-label="Common lead track-circuit occupancy">
+                <circle class="track-circuit-lamp" cx="64" cy="217" r="4" data-min="0" data-max="55" data-section="Receiving lead"/>
+                <circle class="track-circuit-lamp" cx="177" cy="181" r="4" data-min="55" data-max="140" data-section="Crest"/>
+                <circle class="track-circuit-lamp" cx="224" cy="217" r="4" data-min="140" data-max="280" data-section="Retarder entrance"/>
+                <circle class="track-circuit-lamp" cx="313" cy="217" r="4" data-min="280" data-max="510" data-section="Retarder exit"/>
               </g>
               <g id="weather-overlay" aria-hidden="true"></g>
             </svg>
@@ -177,7 +177,7 @@
       </main>
 
       <footer class="console-footer">
-        <span>QUEEN CITY YARD · CINCINNATI, OHIO</span>
+        <span>QUEEN CITY CLASSIFICATION YARD · CINCINNATI, OHIO</span>
         <span id="shift-seed">SHIFT 00000000</span>
         <span>SWITCHED AT THE RIAVE SYSTEMS ATELIER</span>
       </footer>
@@ -203,7 +203,7 @@
         </svg>
         <div class="intro-copy">
           <p class="overline">RIAVE SYSTEMS PRESENTS</p>
-          <h2>QUEEN CITY<br><span>YARD</span></h2>
+          <h2>YARD<br><span>MASTER</span></h2>
           <p class="subtitle">A HUMP TOWER ARCADE GAME</p>
           <div class="brass-rule"></div>
           <p class="dedication">Dedicated to James Howard’s grandmother,<br>who worked at Queensgate Yard in Cincinnati.</p>

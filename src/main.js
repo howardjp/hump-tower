@@ -231,6 +231,22 @@ function renderParkedCars() {
   }
 }
 
+export function isTrackCircuitOccupied(cars, minimum, maximum) {
+  return cars.some((car) => car.position >= minimum && car.position < maximum);
+}
+
+function renderTrackCircuits() {
+  document.querySelectorAll(".track-circuit-lamp").forEach((lamp) => {
+    const occupied = isTrackCircuitOccupied(
+      state.activeCars,
+      Number(lamp.dataset.min),
+      Number(lamp.dataset.max)
+    );
+    lamp.classList.toggle("occupied", occupied);
+    lamp.setAttribute("aria-label", `${lamp.dataset.section}: ${occupied ? "occupied" : "clear"}`);
+  });
+}
+
 function renderControls() {
   document.querySelectorAll(".block-button").forEach((button) => {
     const active = Number(button.dataset.track) === state.selectedRoute;
@@ -330,6 +346,7 @@ function render() {
   renderManifest();
   renderMovingCars();
   renderParkedCars();
+  renderTrackCircuits();
   renderControls();
   renderGauge();
   renderEvents();
@@ -349,9 +366,13 @@ function watchSimulationEvents() {
 function showGameOver() {
   if (gameOverShown) return;
   gameOverShown = true;
-  const previous = Number(localStorage.getItem("queenCityYardHighScore") || 0);
+  const previous = Number(
+    localStorage.getItem("yardmasterHighScore")
+      ?? localStorage.getItem("queenCityYardHighScore")
+      ?? 0
+  );
   const record = Math.max(previous, state.score);
-  localStorage.setItem("queenCityYardHighScore", String(record));
+  localStorage.setItem("yardmasterHighScore", String(record));
   dom["gameover-reason"].textContent = state.gameOverReason;
   dom["final-score"].textContent = state.score.toLocaleString();
   dom["final-cars"].textContent = state.carsHandled;
